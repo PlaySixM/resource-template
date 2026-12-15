@@ -1,0 +1,9 @@
+# The lines a server needs for the resources in this repository. Merge them into the server's
+# gameplay.toml (sixm-data/gameplay.toml), then restart the server: grants are read at start.
+# sixm-server --check-resources resources reads this file to check the grants.
+
+[grants]
+"acme.greeter" = ["commands.register", "sessions.read", "players.notify", "store"]
+
+[player_commands]          # add these names to the server's allowed list
+allowed = ["visits"]

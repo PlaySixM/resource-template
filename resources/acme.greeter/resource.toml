@@ -1,0 +1,14 @@
+# resource.toml: the manifest. The server reads it before it runs anything.
+[resource]
+id = "acme.greeter"            # rename: your-name.what-it-does, lowercase
+version = "0.1.0"
+name = "Greeter"
+scripts = ["main.lua"]         # test.lua is not listed: the server never runs it
+config = "config.toml"
+permissions = ["commands.register", "sessions.read", "players.notify", "store"]
+
+# The server owner grants the permissions in gameplay.toml (see gameplay.toml in this repository):
+#   [grants]
+#   "acme.greeter" = ["commands.register", "sessions.read", "players.notify", "store"]
+#   [player_commands]
+#   allowed = [..., "visits"]
