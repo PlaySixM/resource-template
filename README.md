@@ -69,4 +69,4 @@ sets one up on your own PC in a few minutes.
 - [Testing](https://github.com/PlaySixM/docs/blob/main/developers/testing.md) and
   [packaging and sharing](https://github.com/PlaySixM/docs/blob/main/developers/packaging.md)
 - Questions: [Q&A](https://github.com/PlaySixM/docs/discussions/categories/q-a) or the
-  [Discord](https://discord.gg/SJ6qagzNJ2)
+  [Discord](https://discord.gg/playsixm)
