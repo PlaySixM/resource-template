@@ -34,6 +34,13 @@ every push. No game, account or database is needed to develop and test.
 
 Add more resources as more folders under `resources/`. The check runs all of them.
 
+Writing for a SixM Online server? From SDK 0.2.42 the editor also completes the exports of the
+online resources that ship with the server (`.sdk/lua/sixm_online.lua`), called with
+`msix.resources.call`. For example, a resource that starts its own activity asks
+`msix.resources.call("online.activities", "activity_of", character_id)` first and leaves a player
+who is already in a race or mission alone. List `online.activities` under `[dependencies]` and ask
+the server owner to add your resource to its `type_resources`.
+
 ## Test
 
 With the SixM server package ([download](https://github.com/PlaySixM/server/releases)), no Lua install needed:
