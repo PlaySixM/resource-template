@@ -19,6 +19,10 @@ every push. No game, account or database is needed to develop and test.
    `msix.store.incr` in `resources/acme.greeter/main.lua`: you should see its arguments, permission
    and errors.
 4. Rename `acme.greeter` (the folder and the `id` in `resource.toml`) and start changing it.
+5. Delete the files that belong to this template repository, not to yours: in `.github/`,
+   `CLA.md`, `CODEOWNERS`, `CONTRIBUTING.md`, `SECURITY.md`, `TRADEMARK.md`,
+   `PULL_REQUEST_TEMPLATE.md`, `ISSUE_TEMPLATE/` and `workflows/cla.yml`. Keep
+   `workflows/test.yml`.
 
 ## What is in here
 
@@ -77,3 +81,7 @@ sets one up on your own PC in a few minutes.
   [packaging and sharing](https://github.com/PlaySixM/docs/blob/main/developers/packaging.md)
 - Questions: [Q&A](https://github.com/PlaySixM/docs/discussions/categories/q-a) or the
   [Discord](https://discord.gg/playsixm)
+
+## Licence
+
+[MIT](LICENSE): copy, change and publish your resources from this template as you like, under any licence. Calling them "for SixM" is fine; naming a product "SixM" is not ([name and logo policy](.github/TRADEMARK.md)). Contributions to the template itself follow [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md).
