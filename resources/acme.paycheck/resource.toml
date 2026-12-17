@@ -1,0 +1,18 @@
+# resource.toml: a resource built on the acme.core framework. It only calls acme.core's exports and listens to its
+# events; it holds no money permission of its own.
+[resource]
+id = "acme.paycheck"
+version = "0.1.0"
+name = "Acme paycheck"
+description = "Pays every player their job grade's salary on a schedule, through acme.core."
+scripts = ["main.lua"]
+config = "config.toml"
+permissions = ["players.notify"]
+
+[dependencies]
+"acme.core" = "^0.1"          # lets this resource call acme.core's exports (msix.resources.call)
+
+# The server owner grants the permissions in gameplay.toml (see gameplay.toml in this repository):
+#   [grants]
+#   "acme.paycheck" = ["players.notify"]
+# and keeps "acme.paycheck" in acme.core's money_resources (its config.toml).

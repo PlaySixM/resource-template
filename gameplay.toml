@@ -4,6 +4,12 @@
 
 [grants]
 "acme.greeter" = ["commands.register", "sessions.read", "players.notify", "store"]
+# The framework skeleton: player data per character, money through the economy, jobs, groups from server roles.
+# economy.admin lets it create and take money: grant it to one framework resource only.
+"acme.core" = ["sessions.read", "characters.data", "economy.read", "economy.admin", "players.notify",
+               "sixm.players.permissions", "commands.register"]
+# Built on acme.core: no money permission of its own (acme.core's money_resources lists it).
+"acme.paycheck" = ["players.notify"]
 
 [player_commands]          # add these names to the server's allowed list
-allowed = ["visits"]
+allowed = ["visits", "whoami", "setjob"]
