@@ -1,0 +1,19 @@
+# resource.toml: a framework skeleton (your own ESX- or QBCore-style base). Rename acme.core to your framework's id.
+[resource]
+id = "acme.core"
+version = "0.1.0"
+name = "Acme core"
+description = "Framework skeleton: a player object per character, jobs and grades, money through SixM's economy, groups from server roles, exports and events for the resources built on it."
+scripts = ["main.lua"]
+config = "config.toml"
+permissions = ["sessions.read", "characters.data", "economy.read", "economy.admin", "players.notify",
+               "sixm.players.permissions", "commands.register"]
+# Optional (SixM 0.2.43): add "sixm.menu.manage" here and in the grant, and a job grade's menu_role is given to its
+# players for the server's [menu] rules (for example noclip for police on duty).
+
+# The server owner grants the permissions in gameplay.toml (see gameplay.toml in this repository):
+#   [grants]
+#   "acme.core" = ["sessions.read", "characters.data", "economy.read", "economy.admin", "players.notify",
+#                  "sixm.players.permissions", "commands.register"]
+#   [player_commands]
+#   allowed = [..., "whoami", "setjob"]

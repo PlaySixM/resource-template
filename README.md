@@ -1,8 +1,9 @@
 # SixM resource template
 
-A starting point for your own [SixM](https://sixm.win) resources: one working resource with tests,
-VS Code completion for the whole `msix.*` API, and a GitHub Actions check that runs the tests on
-every push. No game, account or database is needed to develop and test.
+A starting point for your own [SixM](https://sixm.win) resources: a working resource with tests, a
+framework skeleton (your own ESX- or QBCore-style base) with a resource built on it, VS Code
+completion for the whole `msix.*` API, and a GitHub Actions check that runs the tests on every
+push. No game, account or database is needed to develop and test. Matches SixM 0.2.43.
 
 ## Use it
 
@@ -32,11 +33,36 @@ every push. No game, account or database is needed to develop and test.
 | `resources/acme.greeter/main.lua` | A welcome message on joining, a visit counter in the store, and the `/visits` player command |
 | `resources/acme.greeter/config.toml` | Settings a server owner can change without editing code (`msix.config`) |
 | `resources/acme.greeter/test.lua` | Offline tests against a fake server |
+| `resources/acme.core/` | A framework skeleton: a player object per character (job, grade, metadata in `msix.characters.data`), money through SixM's economy with request keys, jobs and grades from `config.toml`, groups from server roles, exports and events for other resources, `/whoami` and `/setjob`. Eight tests |
+| `resources/acme.paycheck/` | A resource built on `acme.core`: pays each job grade's salary on a timer through the framework's `add_money` export, with one request key per pay period. No money permission of its own |
 | `gameplay.toml` | The grants and player commands a server needs for these resources |
 | `.luarc.json` | Editor settings: Lua 5.4, the SDK annotations from `.sdk/lua`, and no `io`/`debug`/`package` (a server does not have them) |
 | `.github/workflows/test.yml` | Runs every `test.lua` with Lua 5.4 on each push and pull request |
 
 Add more resources as more folders under `resources/`. The check runs all of them.
+
+## Building a framework
+
+Coming from FiveM and looking for ESX or QBCore? SixM has no single required framework. The server
+already provides what those frameworks spend most of their code on: characters, money accounts,
+items, shops and properties as transactional services, sessions, permissions and roles, and pages.
+A framework on SixM is a thin resource that shapes those services into the API your other
+resources call. `acme.core` shows the pattern:
+
+- **Players:** loaded on `session.character_activated`, dropped on `session.character_deactivated`,
+  kept per character with `msix.characters.data` (no SQL tables to create).
+- **Money:** never stored in the framework. `add_money` and `remove_money` call
+  `msix.economy.grant` / `take` with a request key, and only the resources in `money_resources`
+  may call them (the export's `allow` list).
+- **Jobs:** from `config.toml`; a job grade's optional `menu_role` is given to its players for the
+  server's F8 menu rules (`msix.menu.set_policy`, SixM 0.2.43; add `sixm.menu.manage` to use it).
+- **Your API:** exports (`get_player`, `get_players`, `set_job`, ...) and events
+  (`acme.core.player_loaded`, `player_dropped`, `job_changed`). A resource built on it lists
+  `"acme.core" = "^0.1"` under `[dependencies]` and checks `info.source` on its events.
+
+Rename `acme.core` to your framework's id (in the folder name, `resource.toml`, the dependency of
+`acme.paycheck` and `gameplay.toml`). The [Frameworks guide](https://github.com/PlaySixM/docs/blob/main/developers/frameworks.md)
+maps every ESX and QBCore concept to SixM, and says what is planned (inventory v2).
 
 Writing for a SixM Online server? From SDK 0.2.42 the editor also completes the exports of the
 online resources that ship with the server (`.sdk/lua/sixm_online.lua`), called with
@@ -73,6 +99,8 @@ sets one up on your own PC in a few minutes.
 
 ## Learn more
 
+- [The Lua API specification](https://github.com/PlaySixM/docs/blob/main/developers/lua-api-spec.md): what a resource may rely on, and the compatibility policy
+- [Frameworks: ESX, QBCore and SixM](https://github.com/PlaySixM/docs/blob/main/developers/frameworks.md)
 - [Create your first resource](https://github.com/PlaySixM/docs/blob/main/developers/first-resource.md)
 - [The scripting manual](https://github.com/PlaySixM/docs/blob/main/developers/README.md) and
   [the reference](https://github.com/PlaySixM/docs/blob/main/reference/README.md)

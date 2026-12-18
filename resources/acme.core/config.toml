@@ -1,0 +1,26 @@
+# config.toml: what a server owner changes without touching the code (msix.config). Overrides go in gameplay.toml
+# [resource_config."acme.core"].
+currency = "USD"
+starting_cash = 50000        # cents: $500.00, once per character
+starting_bank = 250000       # cents: $2,500.00
+default_job = "unemployed"
+# Resources that may move money through add_money / remove_money (the export allow list). Keep it short: any resource
+# listed here can pay anyone.
+money_resources = ["acme.paycheck"]
+
+[[jobs]]
+name = "unemployed"
+label = "Unemployed"
+grades = [{label = "Unemployed", salary = 0}]
+
+[[jobs]]
+name = "police"
+label = "Police"
+grades = [{label = "Officer", salary = 45000, menu_role = "police"},
+          {label = "Sergeant", salary = 55000, menu_role = "police"},
+          {label = "Chief", salary = 70000, boss = true, menu_role = "police"}]
+
+[[jobs]]
+name = "mechanic"
+label = "Mechanic"
+grades = [{label = "Apprentice", salary = 25000}, {label = "Owner", salary = 40000, boss = true}]

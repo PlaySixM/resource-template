@@ -1,0 +1,2 @@
+# config.toml: what a server owner changes without touching the code (msix.config).
+pay_interval_s = 600         # a salary every 10 minutes of play
