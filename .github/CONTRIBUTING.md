@@ -37,8 +37,8 @@ copy this repository and make it their own, so it should not need explanation to
 4. Run the checks below. They must pass.
 5. Open a pull request against `main` and fill in the template: what changed, how you checked it,
    and what you verified on a real server or in game.
-6. Sign the [Contributor License Agreement](https://github.com/PlaySixM/resource-template/blob/main/.github/CLA.md) when the CLA check asks you to, by replying with
-   the comment it shows. You do this once per repository.
+6. Sign off every commit with `git commit -s`. It says that you may share the change under the
+   licence of this repository. There is no other agreement to sign.
 
 ## Check your change
 
@@ -63,21 +63,17 @@ addresses (`203.0.113.x`, `192.0.2.x`).
 
 - GitHub runs the checks on every pull request. A pull request from a fork runs with read-only
   access and no secrets. A maintainer approves the first run for a new contributor.
-- The CLA check must pass, so every author must have signed.
+- The sign-off check must pass.
 - A maintainer (see `.github/CODEOWNERS`) reviews every pull request, may ask for changes, and
   decides whether it fits SixM. We try to reply within a week.
 - Only maintainers merge, by squash or rebase. You do not need to tidy your history.
 - A merged change ships with the next release that includes this repository.
 
-## Licence, CLA and the SixM name
+## Licence and the SixM name
 
-This repository is published under the [MIT licence](https://github.com/PlaySixM/resource-template/blob/main/LICENSE), so server owners can copy it into
-their own resources freely.
-
-Contributions are accepted under the [SixM Contributor License Agreement](https://github.com/PlaySixM/resource-template/blob/main/.github/CLA.md). You keep the
-copyright in your work and give SixM a broad licence to use it, including the right to change the
-licence later. The SixM name and logos are for the official project only; see
-[TRADEMARK.md](https://github.com/PlaySixM/resource-template/blob/main/.github/TRADEMARK.md).
+This repository is published under the [MIT licence](https://github.com/PlaySixM/resource-template/blob/main/LICENSE), and so is what you send in. You keep the
+copyright in your work. The SixM name and logos are for the official project only; see
+[TRADEMARK.md](TRADEMARK.md).
 
 ## Security
 
