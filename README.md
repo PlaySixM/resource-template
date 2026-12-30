@@ -21,8 +21,8 @@ push. No game, account or database is needed to develop and test. Matches SixM 0
    and errors.
 4. Rename `acme.greeter` (the folder and the `id` in `resource.toml`) and start changing it.
 5. Delete the files that belong to this template repository, not to yours: in `.github/`,
-   `CLA.md`, `CODEOWNERS`, `CONTRIBUTING.md`, `SECURITY.md`, `TRADEMARK.md`,
-   `PULL_REQUEST_TEMPLATE.md`, `ISSUE_TEMPLATE/` and `workflows/cla.yml`. Keep
+   `CODEOWNERS`, `CONTRIBUTING.md`, `SECURITY.md`, `TRADEMARK.md`,
+   `PULL_REQUEST_TEMPLATE.md`, `ISSUE_TEMPLATE/` and `workflows/signoff.yml`. Keep
    `workflows/test.yml`.
 
 ## What is in here
